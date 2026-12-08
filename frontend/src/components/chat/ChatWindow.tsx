@@ -9,6 +9,8 @@ import { Message } from "@/types/chat";
 export default function ChatWindow() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
+  // A new chat window gets its own server-side history
+  const [sessionId] = useState(() => Math.random().toString(36).slice(2));
 
   async function sendMessage(text: string) {
     setLoading(true);
@@ -26,7 +28,7 @@ export default function ChatWindow() {
     setMessages((prev) => [...prev, user, assistant]);
 
     try {
-      await streamAI(text, (chunk) => {
+      await streamAI(text, sessionId, (chunk) => {
         setMessages((prev) => {
           const copy = [...prev];
 
@@ -38,6 +40,14 @@ export default function ChatWindow() {
           return copy;
         });
       });
+    } catch {
+      setMessages((prev) => [
+        ...prev.slice(0, -1),
+        {
+          role: "assistant",
+          content: "Could not reach the AI backend. Check that it is running.",
+        },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -50,7 +60,7 @@ export default function ChatWindow() {
 
         {messages.length === 0 && (
           <div className="flex h-full items-center justify-center text-gray-500">
-            Start a conversation with Bharath's Bot
+            Start a conversation with Bharath&apos;s Bot
           </div>
         )}
 
@@ -60,7 +70,7 @@ export default function ChatWindow() {
 
         {loading && (
           <div className="text-cyan-400 animate-pulse">
-            Bharath's Bot is typing...
+            Bharath&apos;s Bot is typing...
           </div>
         )}
 

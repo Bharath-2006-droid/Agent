@@ -10,7 +10,7 @@ router = APIRouter()
 @router.post("/chat")
 def chat(request: ChatRequest):
 
-    reply = ask_ai(request.prompt)
+    reply = ask_ai(request.prompt, request.session_id)
 
     return {
         "response": reply
@@ -21,7 +21,7 @@ def chat(request: ChatRequest):
 def chat_stream(request: ChatRequest):
 
     return StreamingResponse(
-        stream_ai(request.prompt),
+        stream_ai(request.prompt, request.session_id),
         media_type="text/plain",
         headers={
             "Cache-Control": "no-cache",

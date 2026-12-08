@@ -1,3 +1,5 @@
+import uuid
+
 from sentence_transformers import SentenceTransformer
 import chromadb
 
@@ -57,23 +59,28 @@ def create_embeddings(texts):
 
 
 # Store chunks in ChromaDB
-def store_chunks(chunks):
+def store_chunks(chunks, source):
 
     texts = [chunk["text"] for chunk in chunks]
 
     embeddings = create_embeddings(texts)
 
+    # IDs must be unique across documents, or Chroma ignores the new chunks
     ids = [
-        f"chunk_{i}"
-        for i in range(len(chunks))
+        str(uuid.uuid4())
+        for _ in chunks
     ]
 
     metadatas = [
         {
-            "page": chunk["page"]
+            "page": chunk["page"],
+            "source": source
         }
         for chunk in chunks
     ]
+
+    # Replace an earlier upload of the same file
+    collection.delete(where={"source": source})
 
     collection.add(
         ids=ids,

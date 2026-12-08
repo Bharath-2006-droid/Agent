@@ -28,15 +28,20 @@ ALLOWED_EXTENSIONS = {
 @router.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
 
+    # Keep only the final name so "../" cannot escape the upload folder
+    filename = os.path.basename(
+        (file.filename or "").replace("\\", "/")
+    )
+
     # Check if a file was selected
-    if not file.filename:
+    if not filename:
         raise HTTPException(
             status_code=400,
             detail="No file selected"
         )
 
     # Get file extension
-    extension = os.path.splitext(file.filename)[1].lower()
+    extension = os.path.splitext(filename)[1].lower()
 
     # Check supported file type
     if extension not in ALLOWED_EXTENSIONS:
@@ -48,7 +53,7 @@ async def upload_document(file: UploadFile = File(...)):
     # Create file path
     file_path = os.path.join(
         UPLOAD_DIR,
-        file.filename
+        filename
     )
 
     # Save uploaded file
@@ -103,12 +108,18 @@ async def upload_document(file: UploadFile = File(...)):
         )
 
     # Split extracted text into chunks
+    chunks = split_text(pages)
+
+    if not chunks:
+        raise HTTPException(
+            status_code=400,
+            detail="No readable text found in the document"
+        )
+
     try:
 
-        chunks = split_text(pages)
-
         # Store chunks in ChromaDB
-        stored_chunks = store_chunks(chunks)
+        stored_chunks = store_chunks(chunks, filename)
 
     except Exception as e:
 
@@ -121,7 +132,7 @@ async def upload_document(file: UploadFile = File(...)):
     return {
         "success": True,
         "message": "Document uploaded, scanned, chunked and stored successfully",
-        "filename": file.filename,
+        "filename": filename,
         "file_type": extension,
         "number_of_pages": len(pages),
         "number_of_chunks": len(chunks),

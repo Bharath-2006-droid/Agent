@@ -4,8 +4,13 @@ import { useRef, useState } from "react";
 
 import Navbar from "./Navbar";
 import AIOrb from "../ai/AIOrb";
+import { API_URL } from "@/lib/api";
 
-export default function Dashboard() {
+export default function Dashboard({
+  onNewChat,
+}: {
+  onNewChat: () => void;
+}) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [uploading, setUploading] = useState(false);
@@ -32,7 +37,7 @@ export default function Dashboard() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/upload",
+        `${API_URL}/upload`,
         {
           method: "POST",
           body: formData,
@@ -85,12 +90,8 @@ export default function Dashboard() {
                 </h1>
 
                 <p className="mt-2 text-gray-400">
-                  Bharath's Personal AI Operating System
+                  Bharath&apos;s Personal AI Operating System
                 </p>
-              </div>
-
-              <div className="rounded-full bg-green-500/20 px-5 py-2 text-green-400">
-                ● ONLINE
               </div>
 
             </div>
@@ -128,7 +129,7 @@ export default function Dashboard() {
 
               <div className="hidden items-center gap-2 text-[10px] tracking-[0.25em] text-gray-600 sm:flex">
 
-                <span>06</span>
+                <span>02</span>
 
                 <span className="h-px w-8 bg-white/10" />
 
@@ -147,6 +148,7 @@ export default function Dashboard() {
               {/* NEW CHAT */}
 
               <button
+                onClick={onNewChat}
                 className="
                   group relative overflow-hidden rounded-2xl
                   border border-white/[0.08]
@@ -286,202 +288,6 @@ export default function Dashboard() {
                 className="hidden"
               />
 
-
-              {/* RESEARCH */}
-
-              <button
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-white/[0.08]
-                  bg-white/[0.025]
-                  p-6 text-left
-                  transition-all duration-500
-                  hover:-translate-y-1
-                  hover:border-pink-400/30
-                  hover:bg-pink-400/[0.035]
-                  md:col-span-4
-                "
-              >
-
-                <div className="relative flex min-h-[145px] flex-col justify-between">
-
-                  <div className="flex items-start justify-between">
-
-                    <span className="text-xl text-pink-300">
-                      ⌕
-                    </span>
-
-                    <span className="text-[10px] tracking-[0.25em] text-gray-600">
-                      03
-                    </span>
-
-                  </div>
-
-                  <div>
-
-                    <div className="text-[10px] tracking-[0.3em] text-pink-400/70">
-                      DISCOVERY
-                    </div>
-
-                    <h3 className="mt-1 text-lg font-medium text-white">
-                      Research
-                    </h3>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      Search, investigate, discover
-                    </p>
-
-                  </div>
-
-                </div>
-
-              </button>
-
-
-              {/* MEMORY */}
-
-              <button
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-white/[0.08]
-                  bg-white/[0.025]
-                  p-6 text-left
-                  transition-all duration-500
-                  hover:-translate-y-1
-                  hover:border-emerald-400/30
-                  hover:bg-emerald-400/[0.035]
-                  md:col-span-4
-                "
-              >
-
-                <div className="relative flex min-h-[145px] flex-col justify-between">
-
-                  <div className="flex items-start justify-between">
-
-                    <span className="text-xl text-emerald-300">
-                      ◉
-                    </span>
-
-                    <span className="text-[10px] tracking-[0.25em] text-gray-600">
-                      04
-                    </span>
-
-                  </div>
-
-                  <div>
-
-                    <div className="text-[10px] tracking-[0.3em] text-emerald-400/70">
-                      KNOWLEDGE
-                    </div>
-
-                    <h3 className="mt-1 text-lg font-medium text-white">
-                      Memory
-                    </h3>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      Explore stored intelligence
-                    </p>
-
-                  </div>
-
-                </div>
-
-              </button>
-
-
-              {/* SYSTEM */}
-
-              <button
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-white/[0.08]
-                  bg-white/[0.025]
-                  p-6 text-left
-                  transition-all duration-500
-                  hover:-translate-y-1
-                  hover:border-amber-400/30
-                  hover:bg-amber-400/[0.035]
-                  md:col-span-2
-                "
-              >
-
-                <div className="relative flex min-h-[145px] flex-col justify-between">
-
-                  <div className="flex items-start justify-between">
-
-                    <span className="text-xl text-amber-300">
-                      ⚙
-                    </span>
-
-                    <span className="text-[10px] tracking-[0.25em] text-gray-600">
-                      05
-                    </span>
-
-                  </div>
-
-                  <div>
-
-                    <div className="text-[10px] tracking-[0.25em] text-amber-400/70">
-                      CORE
-                    </div>
-
-                    <h3 className="mt-1 text-lg font-medium text-white">
-                      System
-                    </h3>
-
-                  </div>
-
-                </div>
-
-              </button>
-
-
-              {/* VOICE */}
-
-              <button
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-white/[0.08]
-                  bg-white/[0.025]
-                  p-6 text-left
-                  transition-all duration-500
-                  hover:-translate-y-1
-                  hover:border-red-400/30
-                  hover:bg-red-400/[0.035]
-                  md:col-span-2
-                "
-              >
-
-                <div className="relative flex min-h-[145px] flex-col justify-between">
-
-                  <div className="flex items-start justify-between">
-
-                    <span className="text-xl text-red-300">
-                      ◉
-                    </span>
-
-                    <span className="text-[10px] tracking-[0.25em] text-gray-600">
-                      06
-                    </span>
-
-                  </div>
-
-                  <div>
-
-                    <div className="text-[10px] tracking-[0.25em] text-red-400/70">
-                      INTERFACE
-                    </div>
-
-                    <h3 className="mt-1 text-lg font-medium text-white">
-                      Voice
-                    </h3>
-
-                  </div>
-
-                </div>
-
-              </button>
-
             </div>
 
           </div>
@@ -494,64 +300,6 @@ export default function Dashboard() {
               {uploadMessage}
             </div>
           )}
-
-
-          {/* STATS */}
-
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-
-              <p className="text-gray-400">
-                Model
-              </p>
-
-              <h2 className="mt-2 text-3xl font-bold text-cyan-400">
-                Qwen3 8B
-              </h2>
-
-            </div>
-
-
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-
-              <p className="text-gray-400">
-                Backend
-              </p>
-
-              <h2 className="mt-2 text-3xl font-bold text-green-400">
-                FastAPI
-              </h2>
-
-            </div>
-
-
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-
-              <p className="text-gray-400">
-                Memory
-              </p>
-
-              <h2 className="mt-2 text-3xl font-bold">
-                Enabled
-              </h2>
-
-            </div>
-
-
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-
-              <p className="text-gray-400">
-                Status
-              </p>
-
-              <h2 className="mt-2 text-3xl font-bold text-green-400">
-                Ready
-              </h2>
-
-            </div>
-
-          </div>
 
         </div>
 

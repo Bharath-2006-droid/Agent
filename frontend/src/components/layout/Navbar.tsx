@@ -9,16 +9,8 @@ export default function Navbar() {
         </h2>
 
         <p className="text-sm text-gray-400">
-          Bharath's Personal AI
+          Bharath&apos;s Personal AI
         </p>
-      </div>
-
-      <div className="flex items-center gap-3">
-        <div className="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
-
-        <span className="text-green-400">
-          ONLINE
-        </span>
       </div>
     </header>
   );

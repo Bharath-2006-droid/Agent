@@ -1,25 +1,9 @@
-const API_URL = "http://127.0.0.1:8000";
-
-export async function askAI(message: string) {
-  const response = await fetch(`${API_URL}/chat`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      prompt: message,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to contact AI");
-  }
-
-  return response.json();
-}
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 export async function streamAI(
   message: string,
+  sessionId: string,
   onChunk: (chunk: string) => void
 ) {
   const response = await fetch(`${API_URL}/chat/stream`, {
@@ -29,6 +13,7 @@ export async function streamAI(
     },
     body: JSON.stringify({
       prompt: message,
+      session_id: sessionId,
     }),
   });
 
@@ -49,6 +34,6 @@ export async function streamAI(
 
     if (done) break;
 
-    onChunk(decoder.decode(value));
+    onChunk(decoder.decode(value, { stream: true }));
   }
 }

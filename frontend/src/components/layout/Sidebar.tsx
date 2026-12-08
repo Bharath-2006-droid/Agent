@@ -2,10 +2,6 @@
 
 import {
   MessageSquare,
-  Brain,
-  Folder,
-  Globe,
-  Settings,
   LayoutDashboard,
 } from "lucide-react";
 
@@ -19,26 +15,6 @@ const menu = [
     icon: MessageSquare,
     label: "Chat",
     id: "chat",
-  },
-  {
-    icon: Brain,
-    label: "Memory",
-    id: "memory",
-  },
-  {
-    icon: Folder,
-    label: "Files",
-    id: "files",
-  },
-  {
-    icon: Globe,
-    label: "Browser",
-    id: "browser",
-  },
-  {
-    icon: Settings,
-    label: "Settings",
-    id: "settings",
   },
 ];
 
@@ -55,7 +31,7 @@ export default function Sidebar({
     <aside className="w-72 h-screen border-r border-white/10 bg-white/5 backdrop-blur-xl">
       <div className="p-8">
         <h1 className="text-2xl font-bold tracking-widest text-cyan-400">
-          BHARATH'S BOT
+          BHARATH&apos;S BOT
         </h1>
 
         <p className="mt-2 text-sm text-gray-400">

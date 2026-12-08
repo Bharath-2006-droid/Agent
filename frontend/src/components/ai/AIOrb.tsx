@@ -10,6 +10,7 @@ import {
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 
 import OrbScene from "./OrbScene";
+import OptionalAsset from "./OptionalAsset";
 
 export default function AIOrb() {
   return (
@@ -30,7 +31,9 @@ export default function AIOrb() {
 
         {/* HDR Environment */}
 
-        <Environment preset="night" />
+        <OptionalAsset>
+          <Environment preset="night" />
+        </OptionalAsset>
 
         {/* Ground Shadow */}
 
